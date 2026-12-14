@@ -25,7 +25,8 @@ git clone git@github.com:Diex/aguayo-offline.git
 
 After cloning, you can also double-click **Start Panel Tester.command** in Finder.
 It opens the editor in your default browser and exits; there is no server to keep
-running. If the launcher is not executable, run:
+running. If the default HTML association fails, it tries Safari, Chrome, Firefox,
+and Edge directly. If the launcher is not executable, run:
 
 ```sh
 chmod +x "Start Panel Tester.command"
@@ -34,6 +35,16 @@ chmod +x "Start Panel Tester.command"
 Or open `tools/panel_editor/index.html` directly from Finder. Use a modern browser
 with JavaScript enabled. An internet connection is only needed to clone/update
 this repository, not to use the editor.
+
+If macOS reports `NSOSStatusErrorDomain Code=-10673`, try opening Safari explicitly:
+
+```sh
+open -b com.apple.Safari tools/panel_editor/index.html
+```
+
+You can also open Safari or Chrome yourself, choose **File → Open File**, and
+select `tools/panel_editor/index.html`. The launcher tries explicit browser
+fallbacks automatically and keeps any final error visible in Terminal.
 
 ## Use the editor
 
